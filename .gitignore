@@ -1,0 +1,22 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Uploaded images
+uploads/*
+!uploads/.gitkeep
+
+# Generated detection results
+static/results/*
+
+# IDE files
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

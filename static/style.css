@@ -1,0 +1,618 @@
+
+/* =========================================
+   VISIONGUARD AI - COMPLETE STYLESHEET
+   ========================================= */
+
+/* 1. GLOBAL RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #0f172a;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --radius: 16px;
+    --shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+
+/* 2. NAVIGATION BAR */
+
+.navbar {
+    width: 100%;
+    min-height: 72px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    padding: 0 7%;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.navbar h2 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    color: var(--secondary);
+}
+
+.navbar h2 span {
+    color: var(--primary);
+}
+
+
+/* 3. MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 45px 0 70px;
+}
+
+
+/* 4. HERO SECTION */
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.2;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 14px;
+    letter-spacing: -1.5px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+
+/* 5. DASHBOARD LAYOUT */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.panel {
+    background: var(--surface);
+    padding: 28px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.panel > h2 {
+    font-size: 22px;
+    color: var(--secondary);
+    margin-bottom: 5px;
+}
+
+.panel > p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* 6. TABS */
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    padding: 5px;
+    background: #f1f5f9;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.tab {
+    flex: 1;
+    padding: 12px 10px;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.tab:hover {
+    color: var(--primary);
+}
+
+.tab.active {
+    background: var(--surface);
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+
+/* 7. UPLOAD AREA */
+
+.upload-area {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 240px;
+    padding: 25px;
+    border: 2px dashed #93b4f5;
+    border-radius: 14px;
+    background: #f8faff;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.upload-area:hover {
+    border-color: var(--primary);
+    background: #eff6ff;
+    transform: translateY(-2px);
+}
+
+.upload-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 700;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.upload-area h3 {
+    font-size: 18px;
+    color: var(--secondary);
+    margin-bottom: 5px;
+}
+
+.upload-area p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.upload-area small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.filename {
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+
+/* 8. BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.primary-btn {
+    width: 100%;
+    background: var(--primary);
+    color: white;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: var(--secondary);
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #cbd5e1;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* 9. STATUS MESSAGE */
+
+#statusMessage {
+    margin-top: 20px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* 10. RESULTS PANEL */
+
+.results-panel {
+    min-height: 600px;
+}
+
+.results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.results-heading h2 {
+    color: var(--secondary);
+    font-size: 22px;
+}
+
+.results-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.ai-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+
+/* 11. IMAGE PREVIEW CONTAINER */
+
+.result-image-container {
+    width: 100%;
+    min-height: 280px;
+    max-height: 550px;
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #f1f5f9;
+    position: relative;
+}
+
+/* Uploaded and detected image */
+
+#resultImage {
+    display: block;
+    width: 100%;
+    max-height: 520px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* Empty results placeholder */
+
+.empty-result {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+}
+
+.empty-result h3 {
+    color: var(--secondary);
+    margin-bottom: 6px;
+    font-size: 17px;
+}
+
+.empty-result p {
+    font-size: 13px;
+}
+
+
+/* 12. HIDDEN ELEMENTS */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* 13. DOWNLOAD BUTTON */
+
+.download-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 16px;
+    padding: 12px 18px;
+    background: var(--success);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.download-btn:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+}
+
+
+/* 14. STATISTICS CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.stat-card {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #f8faff;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 3px;
+}
+
+.stat-card p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+
+/* 15. DETECTION DETAILS */
+
+.result-details {
+    margin-top: 25px;
+}
+
+.result-details h3 {
+    font-size: 17px;
+    color: var(--secondary);
+    margin-bottom: 12px;
+}
+
+.result-details ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.result-details li {
+    padding: 11px 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 13px;
+    color: #334155;
+    overflow-wrap: anywhere;
+}
+
+
+/* 16. WEBCAM */
+
+#webcamSection {
+    margin-top: 15px;
+}
+
+#webcam {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: contain;
+    background: #0f172a;
+    border-radius: 12px;
+}
+
+.webcam-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.webcam-controls button {
+    flex: 1;
+}
+
+
+/* 17. FORM */
+
+#uploadForm {
+    width: 100%;
+}
+
+#uploadForm button {
+    margin-top: 5px;
+}
+
+
+/* 18. RESPONSIVE DESIGN - TABLETS */
+
+@media (max-width: 950px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .results-panel {
+        min-height: auto;
+    }
+
+}
+
+
+/* 19. RESPONSIVE DESIGN - MOBILE */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        min-height: 62px;
+        padding: 0 5%;
+    }
+
+    .navbar h2 {
+        font-size: 21px;
+    }
+
+    .container {
+        width: 92%;
+        padding: 30px 0 45px;
+    }
+
+    .hero {
+        margin-bottom: 25px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .panel {
+        padding: 19px;
+    }
+
+    .panel > h2,
+    .results-heading h2 {
+        font-size: 19px;
+    }
+
+    .tabs {
+        gap: 5px;
+    }
+
+    .tab {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .upload-area {
+        min-height: 210px;
+        padding: 18px;
+    }
+
+    .result-image-container {
+        min-height: 220px;
+    }
+
+    #resultImage {
+        max-height: 350px;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px 8px;
+    }
+
+    .stat-card h3 {
+        font-size: 26px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .webcam-controls {
+        flex-direction: column;
+    }
+
+}
+
+
+/* 20. SMOOTH INTERACTIONS */
+
+button,
+a,
+.upload-area {
+    -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+    background: #bfdbfe;
+    color: #1e3a8a;
+}

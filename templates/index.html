@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionGuard AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>VisionGuard <span>AI</span></h2>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>See the world through <span>AI.</span></h1>
+            <p>Upload an image or activate your webcam to detect, identify and count objects using artificial intelligence.</p>
+        </section>
+
+        <section class="dashboard">
+
+            <!-- Detection Workspace -->
+            <div class="panel">
+                <h2>Detection Workspace</h2>
+                <p>Choose your detection method.</p>
+
+                <div class="tabs">
+                    <button id="imageTab" class="tab active">Image Detection</button>
+                    <button id="webcamTab" class="tab">Live Webcam</button>
+                </div>
+
+                <!-- Image Upload -->
+                <div id="imageSection">
+
+                    <form id="uploadForm">
+
+                        <label for="imageInput" class="upload-area">
+                            <div class="upload-icon">↑</div>
+                            <h3>Upload an image</h3>
+                            <p>Click to browse or select an image</p>
+                            <small>JPG, JPEG, PNG · Maximum 10 MB</small>
+                        </label>
+
+                        <input
+                            type="file"
+                            id="imageInput"
+                            accept=".jpg,.jpeg,.png"
+                            hidden
+                        >
+
+                        <p id="fileName" class="filename">No image selected</p>
+
+                        <button type="submit" id="analyzeBtn" class="primary-btn">
+                            Analyze Image
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- Webcam -->
+                <div id="webcamSection" hidden>
+
+                    <video id="webcam" autoplay playsinline muted></video>
+
+                    <div class="webcam-controls">
+                        <button id="startCameraBtn" class="primary-btn">
+                            Start Webcam
+                        </button>
+
+                        <button id="stopCameraBtn" class="secondary-btn" disabled>
+                            Stop Webcam
+                        </button>
+                    </div>
+
+                </div>
+
+                <p id="statusMessage" role="status" aria-live="polite">
+                    Select an image to begin.
+                </p>
+
+            </div>
+
+            <!-- Detection Results -->
+            <div class="panel results-panel">
+
+                <div class="results-heading">
+                    <div>
+                        <h2>Detection Results</h2>
+                        <p>Visual analysis output</p>
+                    </div>
+                    <span class="ai-badge">AI Analysis</span>
+                </div>
+
+                <!-- Image preview and annotated image -->
+                <div class="result-image-container">
+
+                    <img
+                        id="resultImage"
+                        src=""
+                        alt="Uploaded image preview or detection result"
+                        hidden
+                    >
+
+                    <div id="emptyResult" class="empty-result">
+                        <div class="upload-icon">⌁</div>
+                        <h3>No image to display</h3>
+                        <p>Upload an image to see the preview here.</p>
+                    </div>
+
+                </div>
+
+                <a id="downloadBtn" class="download-btn" href="#" download="visionguard-result.jpg" hidden>
+                    Download Processed Image
+                </a>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3 id="totalObjects">0</h3>
+                        <p>Total Objects</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="categoryCount">0</h3>
+                        <p>Object Categories</p>
+                    </div>
+
+                </div>
+
+                <div class="result-details">
+                    <h3>Detected Objects</h3>
+                    <ul id="detectionList">
+                        <li>No detections yet.</li>
+                    </ul>
+                </div>
+
+                <div class="result-details">
+                    <h3>Category Summary</h3>
+                    <ul id="summaryList">
+                        <li>No summary available.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
